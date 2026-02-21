@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audition Responses — Selection Dashboard</title>
+  <meta name="description" content="Audition form responses dashboard for candidate selection">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <h1 class="logo">Selections</h1>
+      <span class="badge" id="countBadge">0</span>
+    </div>
+
+    <div class="search-box">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <input type="text" id="searchInput" placeholder="Search name, dept, skill…" autocomplete="off">
+    </div>
+
+    <div class="filters">
+      <select id="filterNiche">
+        <option value="">All Niches</option>
+      </select>
+      <select id="filterYear">
+        <option value="">All Years</option>
+      </select>
+      <select id="filterDept">
+        <option value="">All Depts</option>
+      </select>
+      <select id="filterHours">
+        <option value="">All Hours</option>
+      </select>
+    </div>
+
+    <ul class="candidate-list" id="candidateList"></ul>
+  </aside>
+
+  <!-- MAIN PANEL -->
+  <main class="main" id="main">
+    <div class="empty-state" id="emptyState">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon">
+        <path
+          d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+      </svg>
+      <p>Select a candidate from the list</p>
+    </div>
+
+    <div class="profile" id="profile" style="display:none">
+      <!-- Top bar -->
+      <header class="profile-header">
+        <div class="profile-identity">
+          <div class="avatar" id="avatar"></div>
+          <div>
+            <h2 class="profile-name" id="profileName"></h2>
+            <p class="profile-sub" id="profileSub"></p>
+          </div>
+        </div>
+        <button class="close-btn" id="closeBtn" title="Close">✕</button>
+      </header>
+
+      <!-- Quick stats row -->
+      <div class="stat-row" id="statRow"></div>
+
+      <!-- Sections -->
+      <div class="sections" id="sections"></div>
+    </div>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
